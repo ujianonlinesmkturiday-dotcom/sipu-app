@@ -7,19 +7,34 @@ function doPost(e) {
     var body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     var method = String(body.method || '');
     var args = Array.isArray(body.args) ? body.args : [];
-    var allowed = {
-      getAuthBootstrap:1, initializeFirstAdmin:1, loginUser:1, logoutUser:1,
-      changeUserPassword:1, getInitialAppData:1, saveSettings:1,
-      listDriveFolderImages:1, selectDriveFileAsSetting:1, uploadImageToDrive:1,
-      saveRoomConfig:1, saveSiswa:1, importSiswaBatch:1, deleteSiswaBatch:1,
-      savePanitia:1, importPanitiaBatch:1, deletePanitiaBatch:1,
-      generateJadwalPengawasan:1, clearJadwalPengawasan:1, saveJadwalRow:1,
-      deleteJadwalRow:1, exportBackupData:1, saveRoomBoard:1, restoreBackupData:1
+    var handlers = {
+      getAuthBootstrap:getAuthBootstrap,
+      initializeFirstAdmin:initializeFirstAdmin,
+      loginUser:loginUser,
+      logoutUser:logoutUser,
+      changeUserPassword:changeUserPassword,
+      getInitialAppData:getInitialAppData,
+      saveSettings:saveSettings,
+      listDriveFolderImages:listDriveFolderImages,
+      selectDriveFileAsSetting:selectDriveFileAsSetting,
+      uploadImageToDrive:uploadImageToDrive,
+      saveRoomConfig:saveRoomConfig,
+      saveSiswa:saveSiswa,
+      importSiswaBatch:importSiswaBatch,
+      deleteSiswaBatch:deleteSiswaBatch,
+      savePanitia:savePanitia,
+      importPanitiaBatch:importPanitiaBatch,
+      deletePanitiaBatch:deletePanitiaBatch,
+      generateJadwalPengawasan:generateJadwalPengawasan,
+      clearJadwalPengawasan:clearJadwalPengawasan,
+      saveJadwalRow:saveJadwalRow,
+      deleteJadwalRow:deleteJadwalRow,
+      exportBackupData:exportBackupData,
+      saveRoomBoard:saveRoomBoard,
+      restoreBackupData:restoreBackupData
     };
-    if (!allowed[method] || typeof this[method] !== 'function') {
-      throw new Error('Metode API tidak diizinkan.');
-    }
-    var result = this[method].apply(this, args);
+    if (!handlers[method]) throw new Error('Metode API tidak diizinkan.');
+    var result = handlers[method].apply(null, args);
     return ContentService.createTextOutput(JSON.stringify({success:true,result:result}))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
