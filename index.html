@@ -2507,10 +2507,14 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--ink)}
   // JEMBATAN RUNTIME GOOGLE APPS SCRIPT (Mencegah error saat Preview luar GAS)
   // =========================================================================
   function ensureGasRuntimeBridge() {
-    if (window.google && window.google.script && window.google.script.run) {
-      return;
-    }
+    if (window.google && window.google.script && window.google.script.run) return;
 
+    // Preview lokal tetap memakai mock. Situs Vercel wajib memakai backend sungguhan.
+    const host = window.location.hostname;
+    const isLocalPreview = window.location.protocol === 'file:' ||
+      host === 'localhost' || host === '127.0.0.1';
+
+    if (isLocalPreview) {
     const MOCK_KEY = 'SIPU_STANDALONE_PREVIEW_DB_V1';
     function getMockDb() {
       try {
@@ -2808,6 +2812,62 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--ink)}
     window.google = window.google || {};
     window.google.script = window.google.script || {};
     Object.defineProperty(window.google.script, 'run', {
+      get: function() { return createRunner(null, null); }
+    });
+      return;
+    }
+
+    const API_METHODS = [
+      'getAuthBootstrap', 'initializeFirstAdmin', 'loginUser', 'logoutUser',
+      'changeUserPassword', 'getInitialAppData', 'saveSettings',
+      'listDriveFolderImages', 'selectDriveFileAsSetting', 'uploadImageToDrive',
+      'saveRoomConfig', 'saveRoomBoard', 'saveSiswa', 'importSiswaBatch',
+      'deleteSiswaBatch', 'savePanitia', 'importPanitiaBatch',
+      'deletePanitiaBatch', 'generateJadwalPengawasan',
+      'clearJadwalPengawasan', 'saveJadwalRow', 'deleteJadwalRow',
+      'exportBackupData', 'restoreBackupData'
+    ];
+
+    function createRunner(successHandler, failureHandler) {
+      const runner = {
+        withSuccessHandler: function(fn) { return createRunner(fn, failureHandler); },
+        withFailureHandler: function(fn) { return createRunner(successHandler, fn); }
+      };
+
+      API_METHODS.forEach(function(methodName) {
+        runner[methodName] = function() {
+          const args = Array.prototype.slice.call(arguments);
+          fetch('/api/gas', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ method: methodName, args: args })
+          })
+          .then(function(response) {
+            return response.json().catch(function() {
+              throw new Error('Respons server SIPU bukan JSON yang valid.');
+            }).then(function(payload) {
+              if (!response.ok || !payload.success) {
+                throw new Error(payload.error || ('Permintaan gagal (' + response.status + ').'));
+              }
+              return payload.result;
+            });
+          })
+          .then(function(result) {
+            if (typeof successHandler === 'function') successHandler(result);
+          })
+          .catch(function(error) {
+            if (typeof failureHandler === 'function') failureHandler(error);
+            else console.error('[SIPU API]', error);
+          });
+        };
+      });
+      return runner;
+    }
+
+    window.google = window.google || {};
+    window.google.script = window.google.script || {};
+    Object.defineProperty(window.google.script, 'run', {
+      configurable: true,
       get: function() { return createRunner(null, null); }
     });
   }
