@@ -78,6 +78,24 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--ink)}
 .password-eye-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .kbd{font-family:var(--mono);font-size:10px;padding:2px 6px;border-radius:6px;background:var(--soft);box-shadow:var(--ring);color:var(--muted);white-space:nowrap}
 
+/* ---------- PENGATURAN RINGKAS ---------- */
+.sipu-settings-group{border:1px solid var(--border);border-radius:16px;background:var(--card);margin:10px 0;overflow:hidden}
+.sipu-settings-group>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px;font-size:13px;font-weight:700;color:var(--ink)}
+.sipu-settings-group>summary::-webkit-details-marker{display:none}
+.sipu-settings-group>summary::after{content:"+";margin-left:auto;font-size:18px;font-weight:500;color:var(--muted)}
+.sipu-settings-group[open]>summary::after{content:"−"}
+.sipu-settings-group>summary:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
+.sipu-settings-body{padding:0 16px 16px}
+.sipu-settings-body>.table-toolbar{padding-top:4px}
+.preview-section-head{padding:4px 8px 0}
+.preview-section-head h2{font-size:17px;font-weight:650}
+.preview-section-head p{margin-top:2px}
+#view-kartu-peserta .sipu-settings-group{margin:0}
+#view-kartu-peserta .sipu-settings-body .card-header{padding-top:8px}
+#view-pengaturan .sipu-settings-group{margin-top:12px}
+#view-pengaturan .sipu-settings-body>.form-grid-2{margin-top:4px}
+@media(max-width:680px){.sipu-settings-group>summary{padding:12px}.sipu-settings-body{padding:0 12px 12px}#view-kartu-peserta .toolbar-filters{align-items:stretch}#view-kartu-peserta .toolbar-filters>*{max-width:100%;width:100%}}
+
 /* ---------- BADGES / DOTS / TABS ---------- */
 .badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600}
 .badge-soft{background:var(--ok-soft);color:var(--ok)}
@@ -1739,7 +1757,10 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--ink)}
           <div><div class="crumb">SIPU / Pengaturan</div><h1>Pengaturan</h1><div class="head-sub">Atur identitas sekolah, dokumen, dan konfigurasi jenis ujian.</div></div>
         </div>
         <form id="form-settings" class="card form-section">
-          <div class="card-header"><h2>Pengaturan Identitas Sekolah &amp; Ujian</h2><div class="card-action"><button type="submit" class="btn btn-primary">Simpan Pengaturan</button></div></div>
+          <div class="card-header"><div><h2>Pengaturan Sekolah &amp; Dokumen</h2><p class="helper-text">Isi identitas sekali. Data ini digunakan pada surat, jadwal, dan kartu.</p></div><div class="card-action"><button type="submit" class="btn btn-primary">Simpan Pengaturan</button></div></div>
+          <details class="sipu-settings-group" open>
+            <summary>1. Identitas sekolah &amp; ujian</summary>
+            <div class="sipu-settings-body">
           <div class="form-grid-2">
             <div class="form-group"><label for="set-nama-sekolah">Nama Sekolah *</label><input type="text" id="set-nama-sekolah" required></div>
             <div class="form-group"><label for="set-nama-ujian">Nama / Judul Ujian *</label><input type="text" id="set-nama-ujian" required></div>
@@ -1752,8 +1773,12 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--ink)}
             <div class="form-group"><label for="set-ketua-panitia">Nama Ketua Panitia</label><input type="text" id="set-ketua-panitia"></div>
             <div class="form-group"><label for="set-nip-ketua">NIP Ketua Panitia</label><input type="text" id="set-nip-ketua"></div>
           </div>
-          <div class="divider"></div>
-          <h3 class="sub-heading">Kop Surat, Logo &amp; Tanda Tangan Kepala Sekolah</h3>
+            </div>
+          </details>
+          <details class="sipu-settings-group">
+            <summary>2. Kop surat, logo &amp; tanda tangan</summary>
+            <div class="sipu-settings-body">
+              <p class="helper-text">Gunakan gambar kop jika sudah memiliki desain jadi. Jika tidak, isi susunan teks di bawah.</p>
           <div class="logo-upload-box" style="margin-top:0;margin-bottom:16px;">
             <div class="kop-preview-wrap"><img id="kop-preview" src="" alt="Preview Kop Surat" class="hidden"><div id="kop-placeholder" class="logo-placeholder">Belum ada gambar kop — kop teks yang dipakai</div></div>
             <div class="logo-controls"><strong style="font-size:13px;">Kop Surat (Gambar)</strong>
@@ -1761,14 +1786,14 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--ink)}
                 <label class="btn btn-primary btn-sm">Upload Kop Surat<input type="file" id="input-kop-file" accept="image/*" class="hidden"></label>
                 <button type="button" id="btn-remove-kop" class="btn btn-ghost-danger btn-sm hidden">Hapus Kop</button>
               </div>
-              <p class="helper-text">Jika gambar kop diunggah, kop teks + logo otomatis tidak dipakai pada dokumen cetak (jadwal &amp; administrasi).</p>
+              <p class="helper-text">Gunakan gambar kop jika sudah memiliki desain jadi. Jika tidak, isi kop teks di bawah.</p>
             </div>
           </div>
           <div class="form-grid-2">
-            <div class="form-group"><label for="set-kop1">Kop Baris 1 (Instansi / Yayasan)</label><input type="text" id="set-kop1"></div>
-            <div class="form-group"><label for="set-kop2">Kop Baris 2 (Dinas / Sub-Instansi)</label><input type="text" id="set-kop2"></div>
-            <div class="form-group"><label for="set-kop3">Kop Baris 3 (Nama Satuan Pendidikan)</label><input type="text" id="set-kop3"></div>
-            <div class="form-group"><label for="set-kop-alamat">Alamat, Telepon &amp; Laman Sekolah</label><input type="text" id="set-kop-alamat"></div>
+            <div class="form-group"><label for="set-kop1">Baris 1 (Instansi / Yayasan)</label><input type="text" id="set-kop1"></div>
+            <div class="form-group"><label for="set-kop2">Baris 2 (Dinas / Sub-Instansi)</label><input type="text" id="set-kop2"></div>
+            <div class="form-group"><label for="set-kop3">Baris 3 (Nama Sekolah)</label><input type="text" id="set-kop3"></div>
+            <div class="form-group"><label for="set-kop-alamat">Alamat &amp; Kontak Sekolah</label><input type="text" id="set-kop-alamat"></div>
           </div>
           <div class="form-grid-2">
             <div class="logo-upload-box">
@@ -1794,6 +1819,8 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--ink)}
               </div>
             </div>
           </div>
+            </div>
+          </details>
         </form>
       </section>
 
@@ -1974,10 +2001,13 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--ink)}
       <!-- 4. KARTU PESERTA -->
       <section id="view-kartu-peserta" class="view-section hidden no-print">
         <div class="view-head">
-          <div><div class="crumb">SIPU / Cetak</div><h1>Kartu Peserta</h1><p class="page-desc">Kertas Legal portrait, 3 baris ke bawah (lebar 19,48 cm), ruang Romawi, TTD Kepala Sekolah &amp; jadwal fleksibel.</p></div>
+          <div><div class="crumb">SIPU / Cetak</div><h1>Kartu Peserta</h1><p class="page-desc">Atur data, desain, dan jadwal. Lihat pratinjau, lalu cetak.</p></div>
           <button type="button" id="btn-print-kartu-peserta" class="btn btn-primary">Cetak Kartu Peserta (Legal)</button>
         </div>
         <div class="card">
+          <details class="sipu-settings-group" open>
+            <summary>1. Data cetak &amp; desain kartu</summary>
+            <div class="sipu-settings-body">
           <div class="table-toolbar">
             <div class="toolbar-filters">
               <select id="kp-filter-mode" class="filter-select"><option value="all">Semua Peserta</option><option value="kelas">Per Kelas</option><option value="ruang">Per Ruang</option></select>
@@ -1999,10 +2029,15 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--ink)}
               <button type="button" id="btn-remove-ttd" class="btn btn-ghost-danger btn-sm hidden">Hapus TTD</button>
             </div>
           </div>
+            </div>
+          </details>
         </div>
         <div class="card">
+          <details class="sipu-settings-group">
+            <summary>2. Jadwal ujian pada kartu</summary>
+            <div class="sipu-settings-body">
           <div class="card-header" style="margin-bottom:12px;">
-            <div><h2>Jadwal Ujian pada Kartu Peserta</h2><p class="helper-text">Pilih <strong>Semua Kelas</strong> untuk pelajaran seragam, lalu pilih <strong>Kelas tertentu</strong> untuk menyesuaikan pelajaran yang berbeda.</p></div>
+            <div><h2>Atur jadwal</h2><p class="helper-text">Pilih <strong>Semua Kelas</strong> untuk pelajaran seragam, lalu pilih <strong>Kelas tertentu</strong> untuk menyesuaikan pelajaran yang berbeda.</p></div>
             <div class="header-actions">
               <button type="button" id="btn-copy-kp-sched-all" class="btn btn-secondary btn-sm hidden">Terapkan ke Semua Kelas</button>
               <button type="button" id="btn-sync-kp-sched" class="btn btn-secondary btn-sm">Ambil dari Jadwal Pengawasan</button>
@@ -2021,11 +2056,16 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--ink)}
             <div class="form-group" style="justify-content:flex-end;"><button type="submit" class="btn btn-secondary">+ Tambah ke Jadwal</button></div>
           </form>
           <div class="table-responsive" style="margin-top:14px;max-height:320px;overflow-y:auto;"><table class="data-table"><thead><tr><th style="width:44px;">No</th><th style="width:190px;">Hari / Tanggal</th><th style="width:155px;">Waktu</th><th>Mata Pelajaran (Klik untuk ubah langsung)</th><th class="text-right" style="width:135px;">Urutan &amp; Aksi</th></tr></thead><tbody id="tbody-kp-schedule"></tbody></table></div>
+            </div>
+          </details>
         </div>
 
         <div class="card" style="margin-top:16px;">
+          <details class="sipu-settings-group">
+            <summary>3. Tampilan kartu (font &amp; tabel)</summary>
+            <div class="sipu-settings-body">
           <div class="card-header" style="margin-bottom:12px;">
-            <div><h2>Tampilan Kartu: Font &amp; Tabel</h2><p class="helper-text">Atur jenis huruf, ukuran, garis tabel, warna kepala tabel, dan lebar kolom. Perubahan langsung terlihat di pratinjau; klik Simpan agar permanen &amp; ikut tercetak.</p></div>
+            <div><h2>Atur tampilan</h2><p class="helper-text">Atur jenis huruf, ukuran, garis tabel, warna kepala tabel, dan lebar kolom. Perubahan langsung terlihat di pratinjau; klik Simpan agar permanen &amp; ikut tercetak.</p></div>
             <div class="header-actions">
               <button type="button" id="btn-reset-kp-style" class="btn btn-ghost-danger btn-sm">Reset Bawaan</button>
               <button type="button" id="btn-save-kp-style" class="btn btn-primary btn-sm">Simpan Tampilan</button>
@@ -2067,8 +2107,11 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--ink)}
             <div class="form-group"><label for="kp-style-time-w">Lebar Kolom Waktu (cm)</label><input type="number" id="kp-style-time-w" min="1.6" max="3.2" step="0.05" value="2.2"></div>
             <div class="form-group"><label for="kp-style-zebra">Baris Selang-seling (Zebra)</label><div style="padding-top:6px;"><input type="checkbox" id="kp-style-zebra" style="width:auto;"> <span class="helper-text">Latar selang-seling pada tabel jadwal</span></div></div>
           </div>
+            </div>
+          </details>
         </div>
 
+        <div class="preview-section-head"><h2>Pratinjau kartu</h2><p class="helper-text">Periksa hasilnya sebelum mencetak.</p></div>
         <div id="preview-kartu-peserta-wrap" class="preview-canvas-wrap"></div>
       </section>
 
