@@ -5911,19 +5911,29 @@ function toggleLoginPassword(){
     if (!groups.length) { wrap.innerHTML = '<p class="helper-text" style="padding:24px 6px;">Belum ada data. Impor peserta untuk melihat sebaran.</p>'; return; }
     var maxC = Math.max.apply(null, groups.map(function(g){return g.count;}).concat([chartMode==='ruang'?k:1]));
     var per = Math.max(1, Math.ceil(maxC/12));
-    var W=480,H=150,n=groups.length,col=W/n;
+    // Beri ruang untuk setiap label kelas; grafik dapat digeser bila kategori banyak.
+    var n=groups.length, col=112, W=Math.max(480,n*col), H=150;
     var pitch=Math.min(11,(H-14)/Math.max(1,Math.ceil(maxC/per)));
     var r=Math.min(3.4,pitch*0.34);
     var cy=function(x){return H-6-x*pitch;}, cx=function(i){return i*col+col/2;};
-    var dots='',base='',labels='',step=n>14?Math.ceil(n/10):1;
+    var dots='',base='',labels='',maxLines=1;
     groups.forEach(function(g,i){
       var f=Math.ceil(g.count/per), hot=chartMode==='ruang'&&g.count>g.cap;
       for(var d=0;d<f;d++) dots+='<circle cx="'+cx(i)+'" cy="'+cy(d)+'" r="'+r+'" fill="'+(hot?'#f59e0b':'rgba(25,26,28,.8)')+'"/>';
       if(chartMode==='ruang'){var cd=Math.ceil(g.cap/per);for(var d2=f;d2<cd;d2++)dots+='<circle cx="'+cx(i)+'" cy="'+cy(d2)+'" r="'+(r-0.6)+'" fill="none" stroke="rgba(117,117,124,.5)" stroke-width="1.1"/>';}
       base+='<circle cx="'+cx(i)+'" cy="'+(H+3)+'" r="0.9" fill="rgba(117,117,124,.4)"/>';
-      if(i%step===0||i===n-1)labels+='<text x="'+cx(i)+'" y="'+(H+19)+'" text-anchor="middle" font-size="9.5" fill="#75757c">'+escapeHtml(g.label)+'</text>';
+      var words=String(g.label).split(/\\s+/), lines=[], line='';
+      words.forEach(function(word){
+        var next=line?line+' '+word:word;
+        if(line&&next.length>15){lines.push(line);line=word;}else line=next;
+      });
+      if(line)lines.push(line);
+      maxLines=Math.max(maxLines,lines.length);
+      labels+='<text x="'+cx(i)+'" y="'+(H+20)+'" text-anchor="middle" font-size="10.5" font-weight="600" fill="#55565e">'+
+        lines.map(function(part,idx){return '<tspan x="'+cx(i)+'" dy="'+(idx===0?0:13)+'">'+escapeHtml(part)+'</tspan>';}).join('')+'</text>';
     });
-    wrap.innerHTML='<svg viewBox="0 0 '+W+' '+(H+24)+'">'+dots+base+labels+'</svg>';
+    var chartHeight=H+25+Math.max(0,maxLines-1)*13;
+    wrap.innerHTML='<div class="dot-chart-scroll" style="width:100%;overflow-x:auto;overflow-y:hidden;padding-bottom:5px;-webkit-overflow-scrolling:touch;"><svg role="img" aria-label="'+(chartMode==='kelas'?'Statistik peserta per kelas':'Statistik peserta per ruang')+'" width="'+W+'" height="'+chartHeight+'" viewBox="0 0 '+W+' '+chartHeight+'" style="display:block;max-width:none;">'+dots+base+labels+'</svg></div>';
     if($('dash-perdot'))$('dash-perdot').textContent='1 dot = '+per+' siswa';
     if($('dash-chart-note'))$('dash-chart-note').textContent=chartMode==='ruang'?('kapasitas '+k+' / ruang'):('total '+state.siswa.length+' peserta');
   }
