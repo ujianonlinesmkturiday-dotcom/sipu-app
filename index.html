@@ -1675,6 +1675,7 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--ink)}
       <button type="button" class="rail-item" data-view="administrasi" data-tip="Administrasi Ujian"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></button>
 
       <button type="button" class="rail-item" data-view="denah" data-tip="Denah Meja"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="7" height="5" rx="1"/><rect x="14" y="4" width="7" height="5" rx="1"/><rect x="3" y="14" width="7" height="5" rx="1"/><rect x="14" y="14" width="7" height="5" rx="1"/><path d="M6.5 9v2M17.5 9v2M6.5 19v2M17.5 19v2"/></svg></button>
+      <button type="button" class="rail-item" data-view="pengaturan" data-tip="Pengaturan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 0 0-1.75.42l-.06.06h-3.4l-.06-.08a1.7 1.7 0 0 0-1.75-.42l-.08.02-1.7-2.94.06-.06A1.7 1.7 0 0 0 9.6 15l-.08-.05v-3.4l.08-.06a1.7 1.7 0 0 0 .42-1.75l-.02-.08 2.94-1.7.06.06a1.7 1.7 0 0 0 1.88.34l.05-.08h3.4l.06.08a1.7 1.7 0 0 0 1.75.42l.08-.02 1.7 2.94-.06.06A1.7 1.7 0 0 0 21.6 15l-.08.05z" transform="translate(-3 -2)"/></svg></button>
       <div class="rail-spacer"></div>
       <button type="button" class="rail-item" data-view="backup" data-tip="Backup & Restore"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
     </nav>
@@ -1712,6 +1713,8 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--ink)}
       </nav>
       <nav class="side-section">
         <div class="side-label">Dokumen</div>
+        <button type="button" class="nav-item" data-view="pengaturan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 0 0-1.75.42l-.06.06h-3.4l-.06-.08a1.7 1.7 0 0 0-1.75-.42l-.08.02-1.7-2.94.06-.06A1.7 1.7 0 0 0 9.6 15l-.08-.05v-3.4l.08-.06a1.7 1.7 0 0 0 .42-1.75l-.02-.08 2.94-1.7.06.06a1.7 1.7 0 0 0 1.88.34l.05-.08h3.4l.06.08a1.7 1.7 0 0 0 1.75.42l.08-.02 1.7 2.94-.06.06A1.7 1.7 0 0 0 21.6 15l-.08.05z" transform="translate(-3 -2)"/></svg><span>Pengaturan</span></button>
+
         <button type="button" class="nav-item" data-view="administrasi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Administrasi Ujian</span></button>
         <button type="button" class="nav-item" data-view="backup"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Backup &amp; Restore</span></button>
       </nav>
@@ -1730,56 +1733,11 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--ink)}
     <!-- MAIN SURFACE -->
     <main class="main-surface">
 
-      <!-- 1. DASHBOARD -->
-      <section id="view-dashboard" class="view-section active no-print">
+      <!-- PENGATURAN APLIKASI -->
+      <section id="view-pengaturan" class="view-section hidden no-print">
         <div class="view-head">
-          <div><div class="crumb">SIPU / Dashboard</div><h1>Dashboard</h1><div class="head-sub" id="dash-date-line">—</div></div>
-          <div class="head-actions">
-            <button type="button" id="btn-bell" class="icon-tile" aria-label="Notifikasi" title="Perlu tindakan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span id="bell-dot" class="bell-dot hidden"></span></button>
-            <button type="button" id="btn-quick-add-siswa" class="btn btn-primary">+ Tambah Siswa</button>
-          </div>
+          <div><div class="crumb">SIPU / Pengaturan</div><h1>Pengaturan</h1><div class="head-sub">Atur identitas sekolah, dokumen, dan konfigurasi jenis ujian.</div></div>
         </div>
-
-        <div class="card hero-card">
-          <div class="card-header">
-            <h2>Peserta Ujian</h2>
-            <div class="legend mono"><span><i class="lg-dot lg-ink"></i>terisi</span><span><i class="lg-dot lg-hollow"></i>sisa kursi</span><span><i class="lg-dot lg-hot"></i>padat</span><span id="dash-perdot">1 dot = 2 siswa</span></div>
-            <div class="card-action"><button type="button" class="btn btn-secondary btn-sm" data-goto="siswa">Kelola Siswa →</button></div>
-          </div>
-          <div class="hero-grid">
-            <div class="hero-stats">
-              <div class="big-num" id="kpi-siswa">0</div>
-              <div class="big-meta"><span class="badge badge-soft" id="dash-cap-badge">—</span><span class="muted" id="kpi-kelas-count">0 rombel kelas</span></div>
-              <p class="muted hero-desc" id="dash-desc">Memuat ringkasan…</p>
-              <dl class="stat-list">
-                <div class="stat-row"><dt>Ruang Ujian<span class="stat-sub" id="kpi-ruang-formula"></span></dt><dd id="kpi-ruang">0</dd></div>
-                <div class="stat-row"><dt>Panitia &amp; Pengawas<span class="stat-sub" id="kpi-pengawas-count"></span></dt><dd id="kpi-panitia">0</dd></div>
-                <div class="stat-row"><dt>Plot Jadwal Pengawasan<span class="stat-sub">Penugasan ruang &amp; sesi</span></dt><dd id="kpi-jadwal">0</dd></div>
-              </dl>
-            </div>
-            <div class="chart-tile">
-              <div class="chart-top">
-                <div class="tabs" role="tablist"><button type="button" class="tab active" id="dash-tab-ruang">Per Ruang</button><button type="button" class="tab" id="dash-tab-kelas">Per Kelas</button></div>
-                <span class="mono chart-note" id="dash-chart-note">kapasitas 20 / ruang</span>
-              </div>
-              <div id="dash-dot-chart" class="dot-chart"></div>
-            </div>
-          </div>
-          <div id="dash-alert" class="alert-strip hidden"></div>
-        </div>
-
-        <div class="dash-grid">
-          <div class="card">
-            <div class="card-header"><h2>Ruang Ujian</h2><div class="card-action"><button type="button" class="btn btn-secondary btn-sm" data-goto="ruang">Atur Ruang →</button></div></div>
-            <div class="table-responsive"><table class="data-table dash-table"><thead><tr><th>Ruang</th><th class="hide-sm">Okupansi Kursi</th><th class="text-right">Status</th></tr></thead><tbody id="tbody-dash-rooms"></tbody></table></div>
-          </div>
-          <div class="card">
-            <div class="card-header"><h2>Perlu Tindakan</h2><span class="badge badge-hot" id="todo-count">0</span><div class="card-action"><button type="button" class="btn btn-secondary btn-sm" id="btn-todo-refresh">Perbarui</button></div></div>
-            <div id="todo-list" class="queue"></div>
-            <p class="mono queue-foot" id="todo-foot">—</p>
-          </div>
-        </div>
-
         <form id="form-settings" class="card form-section">
           <div class="card-header"><h2>Pengaturan Identitas Sekolah &amp; Ujian</h2><div class="card-action"><button type="submit" class="btn btn-primary">Simpan Pengaturan</button></div></div>
           <div class="form-grid-2">
@@ -1837,6 +1795,59 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--ink)}
             </div>
           </div>
         </form>
+      </section>
+
+      <!-- 1. DASHBOARD -->
+      <section id="view-dashboard" class="view-section active no-print">
+        <div class="view-head">
+          <div><div class="crumb">SIPU / Dashboard</div><h1>Dashboard</h1><div class="head-sub" id="dash-date-line">—</div></div>
+          <div class="head-actions">
+            <button type="button" id="btn-bell" class="icon-tile" aria-label="Notifikasi" title="Perlu tindakan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span id="bell-dot" class="bell-dot hidden"></span></button>
+            <button type="button" id="btn-quick-add-siswa" class="btn btn-primary">+ Tambah Siswa</button>
+          </div>
+        </div>
+
+        <div class="card hero-card">
+          <div class="card-header">
+            <h2>Peserta Ujian</h2>
+            <div class="legend mono"><span><i class="lg-dot lg-ink"></i>terisi</span><span><i class="lg-dot lg-hollow"></i>sisa kursi</span><span><i class="lg-dot lg-hot"></i>padat</span><span id="dash-perdot">1 dot = 2 siswa</span></div>
+            <div class="card-action"><button type="button" class="btn btn-secondary btn-sm" data-goto="siswa">Kelola Siswa →</button></div>
+          </div>
+          <div class="hero-grid">
+            <div class="hero-stats">
+              <div class="big-num" id="kpi-siswa">0</div>
+              <div class="big-meta"><span class="badge badge-soft" id="dash-cap-badge">—</span><span class="muted" id="kpi-kelas-count">0 rombel kelas</span></div>
+              <p class="muted hero-desc" id="dash-desc">Memuat ringkasan…</p>
+              <dl class="stat-list">
+                <div class="stat-row"><dt>Ruang Ujian<span class="stat-sub" id="kpi-ruang-formula"></span></dt><dd id="kpi-ruang">0</dd></div>
+                <div class="stat-row"><dt>Panitia &amp; Pengawas<span class="stat-sub" id="kpi-pengawas-count"></span></dt><dd id="kpi-panitia">0</dd></div>
+                <div class="stat-row"><dt>Plot Jadwal Pengawasan<span class="stat-sub">Penugasan ruang &amp; sesi</span></dt><dd id="kpi-jadwal">0</dd></div>
+              </dl>
+            </div>
+            <div class="chart-tile">
+              <div class="chart-top">
+                <div class="tabs" role="tablist"><button type="button" class="tab active" id="dash-tab-ruang">Per Ruang</button><button type="button" class="tab" id="dash-tab-kelas">Per Kelas</button></div>
+                <span class="mono chart-note" id="dash-chart-note">kapasitas 20 / ruang</span>
+              </div>
+              <div id="dash-dot-chart" class="dot-chart"></div>
+            </div>
+          </div>
+          <div id="dash-alert" class="alert-strip hidden"></div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="card">
+            <div class="card-header"><h2>Ruang Ujian</h2><div class="card-action"><button type="button" class="btn btn-secondary btn-sm" data-goto="ruang">Atur Ruang →</button></div></div>
+            <div class="table-responsive"><table class="data-table dash-table"><thead><tr><th>Ruang</th><th class="hide-sm">Okupansi Kursi</th><th class="text-right">Status</th></tr></thead><tbody id="tbody-dash-rooms"></tbody></table></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h2>Perlu Tindakan</h2><span class="badge badge-hot" id="todo-count">0</span><div class="card-action"><button type="button" class="btn btn-secondary btn-sm" id="btn-todo-refresh">Perbarui</button></div></div>
+            <div id="todo-list" class="queue"></div>
+            <p class="mono queue-foot" id="todo-foot">—</p>
+          </div>
+        </div>
+
+
       </section>
 
       <!-- 2A. SISWA -->
@@ -8204,7 +8215,7 @@ function toggleLoginPassword(){
     if (typeof showToast === 'function') showToast(m === 'praktik' ? 'Mode Praktik: kolom ruang dikosongkan.' : 'Mode Teori: ruang dipakai kembali.', 'success');
   }
   function buildPanel() {
-    var sec = $('view-dashboard'); if (!sec || $('uj-panel')) return;
+    var sec = $('view-pengaturan'); if (!sec || $('uj-panel')) return;
     var card = document.createElement('div');
     card.id = 'uj-panel'; card.className = 'uj'; card.setAttribute('data-mode', CFG.mode);
     card.innerHTML =
